@@ -842,25 +842,18 @@ main .tabs:empty { display: none; }
   border-radius: 0.5rem;
 }
 
-/* Homepage carousel: stays within the content column */
+/* Homepage and dance carousels: stay within the content column */
 .home-arrows { justify-content: flex-end; margin-top: 2rem; }
 .home-gallery { --extra: 0px; --height: 28rem; margin-bottom: 0.5rem; }
 
-/* Dance: two photos trimmed top and bottom, as wide as the rows above */
-.banner-pair { flex-wrap: wrap; margin: 2.5rem 0 1.5rem; }
-.banner-pair > * { flex: 1 1 calc(50% - 0.25rem); } /* two to a row */
-
-.banner-pair img {
-  aspect-ratio: 5 / 4;
-  height: auto;
-  object-fit: cover;
+/* Dance carousel ends where the reel and resume rows end */
+@media (min-width: 601px) {
+  .gallery-heading.wide,
+  .gallery.wide {
+    --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 2.5rem, 16rem);
+    width: calc(100% + var(--extra));
+  }
 }
-
-/* where the dancer is within each photo */
-.banner-pair img[src$="661.jpg"] { object-position: center 64%; }
-.banner-pair img[src$="670.jpg"] { object-position: center 70%; }
-.banner-pair img[src$="662.jpg"] { object-position: center 52%; }
-.banner-pair img[src$="675.jpg"] { object-position: center 60%; }
 
 /* Narrow windows: reel or resume first, its photo underneath */
 @media (max-width: 850px) {
@@ -927,7 +920,6 @@ main .tabs:empty { display: none; }
     scroll-padding-inline: 1.5rem;
   }
 
-  .banner-pair { width: 100%; }
   .hero { aspect-ratio: 2 / 1; object-position: 50% 46%; }
   .home-gallery { --height: 95vw; width: calc(100% + 3rem); }
 
