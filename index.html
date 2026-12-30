@@ -2,100 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Heather Yuan</title>
-  <link rel="icon" href="assets/img/personal/monogram.png">
-  <link rel="stylesheet" href="css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9NQE47QV7L"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-9NQE47QV7L');
-  </script>
+  <link rel="icon" href="images/monogram.png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Background elements -->
-  <div class="background" id="background">
-    <!-- Floating elements will be added here by JavaScript -->
-  </div>
-  <div class="texture"></div>
-  
-  <!-- Content -->
-  <div class="content">
-    <!-- Navigation -->
-    <nav>
-      <div class="nav-links" id="navLinks">
-        <a href="/" class="nav-link">about</a>
-        <a href="https://www.linkedin.com/in/heatheryuan/" target="_blank" class="nav-link">work</a>
-        <a href="https://heatheryuan.com/musings" target="_blank" class="nav-link">musings</a>
-        <a href="/now" class="nav-link">now</a>
-        <!-- <a href="contact.html" class="nav-link">contact</a> -->
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">home</a>
+    <a href="dance.html">dance</a>
+    <a href="modeling.html">modeling</a>
+    <a href="writing.html">writing</a>
+    <a href="food.html">food</a>
+    <a target="_blank" href="https://heatheryuan.com/musings/">notes</a>
+    <a href="doomscroll.html">doomscroll</a>
+  </nav>
+
+  <main>
+    <header>
+      <img class="hero" src="images/hero.jpg" alt="Heather crouching on a sea cliff at sunset beside a phone on a tripod" width="2400" height="1800">
+      <div>
+        <h1>Hello!</h1>
+        <h4 class="intro">I'm Heather and I'm a <span class="sr-only">software engineer, dancer, model, creator, learner and food-enthusiast</span><span class="roles" aria-hidden="true"><span class="on">software engineer</span><span>dancer</span><span>model</span><span>creator</span><span>food-enthusiast</span><span>learner</span></span></h4>
+        <p>Welcome to my digital home!</p>
       </div>
-    </nav>
-    
-    <main class="container">
-      <!-- Intro Section -->
-      <section>
-        <div class="intro-container">
-          <div class="headshot-container">
-            <img src="assets/img/personal/headshot-circle.png" alt="Heather Yuan" class="headshot">
-          </div>
-          <div class="intro-text">
-            <h1>Hello! I'm Heather <span class="wave-emoji">👋</span></h1>
-            <p>Welcome to my digital home!</p>
-          </div>
-        </div>
-      </section>
-        <p>
-          This is where you'll find everything you need to know about me - where I've <span class="highlight"><a target="_blank" href="https://www.linkedin.com/in/heatheryuan/" class="link">worked</a></span>, what I've been <span class="highlight"><a target="_blank" href="https://heatheryuan.com/musings/" class="link">thinking about</a></span>, or what I'm up to <span class="highlight"><a href="now.html" class="link">now</a></span>.
-        </p>
-        <p>
-          At any given moment, you can find me:<br>
-          <span class="icon">✧</span> translating my overactive brain into <span class="highlight"><a target="_blank" href="https://heatheryuan.com/musings/" class="link">words</a></span><br>
-          <span class="icon">✦</span> being very opinionated about food<br>
-          <span class="icon">✧</span> exploring what excites<br>
-        </p>
-        <p>
-          For a more up-to-date look at what I'm doing, check out my <span class="highlight"><a href="now.html" class="link">now page</a></span>, keep up with my <span class="highlight"><a target="_blank" href="https://heatheryuan.com/musings/" class="link">thoughts</a></span>, or just reach out - always happy to chat :)
-        </p>
-        
-      
-      <!-- Links Section -->
-      <!-- <section>
-        <p><span class="icon">✦</span><a href="#" class="link">Read my latest essay</a></p>
-        <p><span class="icon">✦</span><a href="#" class="link">See my Github experiments</a></p>
-        <p><span class="icon">✦</span><a href="#" class="link">Subscribe to my newsletter</a></p>
-      </section> -->
-    </main>
-    
-    <!-- Footer -->
-    <footer>
-      <a target="_blank" href="mailto:heatheryuannn@gmail.com" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/email.png">
-        </a>
-        <a target="_blank" href="https://heatheryuan.substack.com/" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/substack.webp">
-        </a>
-        <a target="_blank" href="https://contextualcooking.substack.com/" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/cooking.png">
-        </a>
-        <a target="_blank" href="https://www.tiktok.com/@heatheryuann" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/tiktok.png">
-        </a>
-        <a target="_blank" href="https://www.youtube.com/@heatheryuann" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/youtube.webp">
-        </a>
-        <a target="_blank" href="https://www.linkedin.com/in/heatheryuan/" style="text-decoration: none;">
-          <img id="icon" src="assets/img/icons/linkedin.png">
-        </a>
-      <p>© <span id="year"></span> Heather Yuan</p>
-    </footer>
-  </div>
-  <script src="js/script.jsx"></script>
-  <script src="js/background.jsx"></script>
+    </header>
+
+    <p>At any given moment, you can find me spamming <a href="dance.html">dance</a> classes, being very opinionated about <span class="nowrap"><a href="food.html">food</a>,</span> <a target="_blank" href="https://heatheryuan.com/musings/">exploring</a> what excites, or through email at <a class="underlined" href="mailto:heather@heatheryuan.com">heather@heatheryuan.com</a> :)</p>
+
+    <section id="now">
+      <h2>currently...</h2>
+      <ul>
+        <li>dancing and modeling in new york city</li>
+        <li>building the backend platform for <a target="_blank" href="https://www.netflix.com/tudum/games">Netflix Games</a></li>
+        <li>reading <a target="_blank" href="https://en.wikipedia.org/wiki/The_Jakarta_Method">The Jakarta Method</a> by Vincent Bevins</li>
+      </ul>
+      <h4>previously...</h4>
+      <ul>
+        <li>based in sf</li>
+        <li>danced with popmart at the macy's 100th thanksgiving parade</li>
+        <li>hosted a third space at my semi-weekly home bakeshop, <span class="nowrap"><a target="_blank" href="https://luma.com/floreia-bakeshop">Floreia Bakeshop</a></span></li>
+        <li>experimented with fusion cuisine at <a target="_blank" href="https://heatheryuan.com/musings/food/dinner-at-cheddar's">Cheddar's</a></li>
+        <li>graduated from uc berkeley in computer science</li>
+      </ul>
+      <p class="updated">This is a <a target="_blank" href="https://nownownow.com/about">now</a> page. Last updated: 12/30/2026</p>
+    </section>
+
+    <div class="gallery-heading home-arrows">
+      <button type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+      <button type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </div>
+    <div class="gallery home-gallery" tabindex="0" role="region" aria-label="Photos, scrolls sideways">
+      <a class="page" target="_blank" href="images/home/cafe.jpg"><img src="images/home/cafe.jpg" alt="Sitting at a cafe table in a white shirt" width="1000" height="1500" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/night-out.jpg"><img src="images/home/night-out.jpg" alt="Smiling outside in the evening in a cream jacket" width="1125" height="1500" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/shoulder-stand.jpg"><img src="images/home/shoulder-stand.jpg" alt="A shoulder stand with legs crossed" width="1000" height="1500" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/indoors.jpg"><img src="images/home/indoors.jpg" alt="Resting chin on hand in a navy shirt" width="1125" height="1500" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/leg-hold.jpg"><img src="images/home/leg-hold.jpg" alt="Balancing on one leg with the other held high" width="1000" height="1500" loading="lazy"></a>
+    </div>
+  </main>
+
+  <footer>
+    <a target="_blank" href="https://www.instagram.com/heather.yuan/">instagram</a>
+    <a target="_blank" href="https://heatheryuan.substack.com/">substack</a>
+    <a target="_blank" href="https://www.tiktok.com/@heatheryuann">tiktok</a>
+    <a target="_blank" href="https://www.youtube.com/@heatheryuann">youtube</a>
+    <a target="_blank" href="https://x.com/heatheryuann">twitter</a>
+    <a href="mailto:heather@heatheryuan.com">email</a>
+  </footer>
+  <script src="gallery.js"></script>
+  <script src="roles.js"></script>
 </body>
 </html>

@@ -1,0 +1,958 @@
+/* Playful font, used only for the doomscroll tab (only those letters are downloaded) */
+@import url('https://fonts.googleapis.com/css2?family=Edu+SA+Beginner&text=doomscrl&display=swap');
+
+:root {
+  --background: #FEFDFA;      /* lightest cream */
+  --text: #1E2340;            /* ink navy */
+  --accent: #3D4FB8;          /* indigo: links, tabs, tab underline */
+  --highlight: #DDE2FA;       /* periwinkle: link highlight, current tab */
+  --highlight-dark: #C3CCF6;  /* link highlight on hover */
+  --warm: #B8502F;            /* terracotta: page titles */
+  --quiet: #55705A;           /* sage: list stars, placeholder text */
+  --panel: #F6F1E7;           /* warm cream */
+  --border: #DDD2BD;          /* deeper cream */
+}
+
+* { box-sizing: border-box; }
+
+img, video, iframe { max-width: 100%; }
+img, video { height: auto; }
+
+body {
+  /* content is centered in the window; tabs sit just to its left */
+  display: grid;
+  grid-template: "nav main ." 1fr "nav footer ." auto / minmax(max-content, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+  min-height: 100dvh;
+  margin: 0;
+  padding: 4rem 1.5rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9375rem;  /* Manrope looks bigger than Nanum Myeongjo at the same size */
+  line-height: 1.7;
+}
+
+main { grid-area: main; }
+
+a { color: var(--accent); }
+
+nav, h1, h2, h3 { font-family: "Nanum Myeongjo", serif; }
+nav { font-size: 1rem; }
+
+/* Tabs: a column on the left; each draws an underline on hover */
+body > nav {
+  grid-area: nav;
+  position: sticky;
+  top: 4rem;
+  align-self: start;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: clamp(2rem, 6vw, 6rem);
+}
+
+/* Sub-tabs: a row under the page title */
+main nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+nav a {
+  position: relative;
+  isolation: isolate;
+  padding: 0.55rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(50% - 0.7rem);
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+body > nav a[href="doomscroll.html"] {
+  font-family: "Edu SA Beginner", cursive;
+  font-size: 1.18em;
+  line-height: 1.2;
+}
+
+/* Current tab: snug highlight, separate from the larger tap area */
+nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.75rem) -0.3rem;
+  z-index: -1;
+  border-radius: 0.25rem;
+  background: var(--highlight);
+}
+
+nav a:not([aria-current]):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+/* Links in page text: highlighted, tilt and darken on hover.
+   :where() keeps this rule weak, so lists and other special links can override it */
+main a:not(:where(nav a, .page, h3 a, .side a)) {
+  display: inline-block;
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--highlight);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+main a:not(:where(nav a, .page, h3 a, .side a)):is(:hover, :focus-visible) {
+  background: var(--highlight-dark);
+  transform: rotate(1deg);
+}
+
+/* A link with a plain underline instead of the highlight */
+main a.underlined,
+main a.underlined:is(:hover, :focus-visible) {
+  display: inline;
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
+}
+
+main a.underlined:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+
+/* Keeps punctuation on the same line as the link before it */
+.nowrap { white-space: nowrap; }
+
+/* Homepage: three photos, then the greeting */
+header { margin-bottom: 2rem; }
+
+h1, h2 {
+  margin: 0 0 1.5rem;
+  color: var(--warm);
+  font-size: 2.25rem;
+  line-height: 1.3;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.75rem;
+}
+
+h3 {
+  color: var(--warm);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+/* h4: a smaller heading inside a section, such as "previously..." */
+h4 {
+  margin: 1.75rem 0 0.75rem;
+  color: var(--warm);
+  font-family: "Nanum Myeongjo", serif;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+/* the line under "Hello!" */
+header h4.intro {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* Roles flip in place; all share one spot, sized to the longest */
+.roles {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.roles > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+.roles > .on,
+.roles > .out {
+  visibility: visible;
+  transition: transform 0.45s, opacity 0.45s;
+}
+
+.roles > .on { transform: none; }
+.roles > .out { opacity: 0; transform: translateY(-100%); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Waving hand, from the old site: waves on arrival, hover and tap */
+.wave-emoji {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  cursor: pointer;
+}
+
+.wave-emoji:hover,
+.wave-emoji.waving { animation: wave 0.8s ease-in-out; }
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-5deg); }
+}
+
+h1:has(+ nav) { margin-bottom: 0.5rem; }
+
+h1 + h2 { margin-top: 0; }
+
+header h1, header p { margin: 0; }
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--quiet);
+}
+
+li:nth-child(odd)::before { content: "✧"; }
+
+/* Recipes: numbered steps, and small notes under an ingredient */
+ol {
+  margin-bottom: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+ol li { padding-left: 1.75rem; }
+ol li + li { margin-top: 0.5rem; }
+ol li:nth-child(n)::before { content: counter(list-item) "."; }
+
+li small {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+.post-title {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 2rem;
+}
+
+/* Post lists: title on the left, date on the right */
+.posts { margin: 0; }
+
+.posts li {
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.posts li:last-child { border-bottom: 0; }  /* the footer line closes the list */
+.posts li::before { content: none; }
+
+main .posts a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.75rem 0;
+  border-radius: 0;
+  background: none;
+  line-height: 1.5;
+}
+
+main .posts a:is(:hover, :focus-visible) {
+  background: none;
+  transform: none;
+}
+
+/* Same underline as the tabs; also works on titles that wrap */
+.posts span {
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+
+main .posts a:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+
+.posts time {
+  flex: none;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+/* Embeds and photos */
+iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+/* Dance: a photo beside the reel and the resume, all the same height in each row.
+   The rows extend into the empty space on the right. */
+.row, .pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pair { gap: 0.25rem; }
+
+/* footer.wide: its line ends where the dance rows end */
+.row, .pair, footer.wide {
+  --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 2.5rem, 16rem);
+  width: calc(100% + var(--extra));
+}
+
+/* flex-grow is each item's width / height */
+.row > *, .pair > * { flex: 0.667 1 0; min-width: 0; }
+.reel-row > .video { flex-grow: 1.778; aspect-ratio: 16 / 9; max-width: none; }
+.resume-row > .page:not(.shot) { flex-grow: 0.8; }
+
+.shot img { width: 100%; border: 0; border-radius: 0.5rem; }
+.resume-row img { width: 100%; }
+
+
+/* Resume and comp card: page image that opens the PDF */
+.page { display: block; }
+
+.page img {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+/* Portfolio: rows that fill the width. --shape is width / height, so photos in a
+   row come out the same height; --row sets how many fit in one. */
+.photos {
+  --row: 38%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.photos .page {
+  flex: var(--shape) 1 calc(var(--shape) * var(--row));
+  min-width: 0;
+}
+
+.photos img {
+  width: 100%;
+  border: 0;
+  border-radius: 0.25rem;
+}
+
+/* Brand carousels: sideways-scrolling strips, every photo the same height */
+.gallery-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.gallery-heading h3 { margin: 0 auto 0 0; }
+
+.gallery-heading button {
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.gallery-heading button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.gallery-heading svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.gallery {
+  --height: 20rem;
+  --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 1rem, 40rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: calc(100% + var(--extra));
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+}
+
+/* Brand links: name plus a small arrow, with a tap area larger than the text */
+h3 a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gallery-heading h3 svg {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.25em;
+  transition: transform 0.3s;
+}
+
+h3 a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+
+h3 a::after {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.25rem;
+}
+
+/* The heading font has no Ē, so draw the line over a regular E */
+.macron { position: relative; }
+
+.macron::before {
+  content: "";
+  position: absolute;
+  top: -0.12em;
+  left: 0.12em;
+  right: 0.12em;
+  height: 0.06em;
+  background: currentColor;
+}
+
+.gallery .page {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.gallery img {
+  width: auto;
+  max-width: none;
+  height: var(--height);
+  border: 0;
+  border-radius: 0.25rem;
+}
+
+.updated {
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+.placeholder {
+  margin: 1.5rem 0;
+  padding: 2.5rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--quiet);
+}
+
+main > p:last-child { margin-bottom: 1.5rem; }
+
+footer {
+  grid-area: footer;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+footer a { text-decoration: none; }
+
+/* Doomscroll: one video per screen, snapping as you scroll */
+.doomscroll {
+  --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 2.5rem, 10rem);
+  /* video width: as tall as fits, leaving 17rem for the arrows and the list */
+  --clip: min((100dvh - 7.5rem) * 9 / 16, 29rem + var(--extra));
+  grid-template: "nav main ." 1fr / minmax(max-content, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+  height: 100dvh;
+  padding-block: 2rem;
+  overflow: hidden;
+}
+
+.doomscroll > nav { top: 0; padding-top: 2rem; }
+.doomscroll main {
+  position: relative;
+  display: grid;
+  grid-template: "tabs tabs tabs" auto "feed buttons list" calc(var(--clip) * 16 / 9) / var(--clip) 2.75rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-content: start;
+  width: calc(100% + var(--extra));
+  min-height: 0;
+}
+
+main .tabs {
+  grid-area: tabs;
+  flex-wrap: nowrap;
+  margin: 0 -0.3rem 0.75rem;
+  padding-inline: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+/* The videos in a series, beside the feed */
+.list {
+  grid-area: list;
+  position: relative;
+  display: none;
+  align-content: start;
+  gap: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.has-list .list { display: grid; }
+
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--accent);
+  font: 0.875rem/1.4 "Manrope", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list button:is(:hover, :focus-visible) { background: var(--panel); }
+.list button[aria-current] { background: var(--highlight); }
+
+.list img {
+  flex: none;
+  width: 3.25rem;
+  height: 4.5rem;
+  border-radius: 0.25rem;
+  object-fit: cover;
+}
+
+.list-button { display: none; }
+
+.hidden-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.feed {
+  grid-area: feed;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.feed::-webkit-scrollbar { display: none; }
+
+.clip {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #000 center / cover no-repeat;
+  color: #fff;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.clip iframe {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+  opacity: 0;  /* the cover shows until the video starts */
+}
+
+.clip.started iframe { opacity: 1; }
+
+/* Covers the player so swipes scroll the feed; tap to pause */
+.clip .tap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.clip .tap svg {
+  width: 4rem;
+  height: 4rem;
+  fill: currentColor;
+  opacity: 0;
+  filter: drop-shadow(0 0 0.5rem rgb(0 0 0 / 0.4));
+}
+
+.clip.paused .tap svg { opacity: 0.85; }
+
+.clip .oops {
+  display: none;
+  max-width: 14rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.8);
+  font: 0.875rem/1.45 "Manrope", sans-serif;
+}
+
+.clip.failed .tap svg { display: none; }
+.clip.failed .oops { display: block; }
+
+.clip .info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4rem 4.5rem 1.25rem 1rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
+  font-size: 0.875rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.clip .info p { margin: 0; }
+
+.clip .caption {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.clip .caption.open {
+  display: block;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.clip time { font-size: 0.8125rem; opacity: 0.8; }
+
+.clip .side {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+main .clip .side :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  cursor: pointer;
+}
+
+.clip .side svg, .feed-buttons svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.sound-on .side .off, .feed:not(.sound-on) .side .on { display: none; }
+
+.clip .unmute {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--highlight);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-chosen .unmute { display: none; }
+
+.clip .progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.clip.end {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+}
+
+.clip.end p { margin: 0; }
+
+.clip.end button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--highlight);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.feed-buttons {
+  grid-area: buttons;
+  align-self: center;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.feed-buttons button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.feed-buttons button:disabled { opacity: 0.4; cursor: default; }
+
+/* swiping is enough on touch screens */
+@media (pointer: coarse) { .feed-buttons { visibility: hidden; } }
+
+/* Not enough room beside the video: the list opens over it instead */
+@media (max-width: 960px) {
+  .doomscroll main {
+    --clip: min((100dvh - 7.5rem) * 9 / 16, 100vw - 14rem);
+    grid-template-columns: var(--clip) 2.75rem;
+    grid-template-areas: "tabs tabs" "feed buttons";
+    justify-content: start;
+    width: 100%;
+  }
+
+  .has-list .list {
+    grid-area: feed;
+    z-index: 1;
+    display: none;
+    padding: 4.5rem 1rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--background);
+  }
+
+  .list-open .list { display: grid; }
+
+  .has-list .list-button {
+    grid-area: feed;
+    z-index: 2;
+    display: block;
+    place-self: start end;
+    min-height: 2.75rem;
+    margin: 1rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--highlight);
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+/* Without series tabs: a taller video, centered */
+main .tabs:empty { display: none; }
+
+@media (min-width: 601px) {
+  .doomscroll:has(.tabs:empty) main {
+    --clip: min((100dvh - 4rem) * 9 / 16, 100vw - 14rem, 42rem);
+    grid-template: "feed buttons" calc(var(--clip) * 16 / 9) / var(--clip) 2.75rem;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Homepage: one large photo across the top */
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 13 / 5;
+  object-fit: cover;
+  object-position: 50% 48%; /* figure centred between top and bottom */
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+/* Homepage carousel: stays within the content column */
+.home-arrows { justify-content: flex-end; margin-top: 2rem; }
+.home-gallery { --extra: 0px; --height: 28rem; margin-bottom: 0.5rem; }
+
+/* Dance: two photos trimmed top and bottom, as wide as the rows above */
+.banner-pair { margin: 2.5rem 0 1.5rem; }
+
+.banner-pair img {
+  aspect-ratio: 5 / 4;
+  height: auto;
+  object-fit: cover;
+}
+
+/* where the dancer is within each photo */
+.banner-pair img[src$="662.jpg"] { object-position: center 52%; }
+.banner-pair img[src$="675.jpg"] { object-position: center 60%; }
+
+/* Narrow windows: reel or resume first, its photo underneath */
+@media (max-width: 850px) {
+  .row { flex-direction: column; width: 100%; }
+  .row > * { flex: none; width: 100%; }
+  .reel-row > .video { flex: none; }
+  .reel-row > .shot { order: 1; }
+}
+
+/* Phones: tabs in rows across the top */
+@media (max-width: 600px) {
+  body {
+    grid-template: "nav" auto "main" 1fr "footer" auto / minmax(0, 1fr);
+    padding-block: 1.5rem;
+  }
+
+
+  body > nav {
+    position: static;
+    justify-self: stretch;
+    flex-flow: row wrap;
+    column-gap: 1.75rem;
+    margin: 0 0 1.5rem;
+  }
+
+  /* the feed fills the screen under the tabs */
+  .doomscroll {
+    grid-template: "nav" auto "main" 1fr / minmax(0, 1fr);
+    padding: 0.5rem 0 0;
+  }
+
+  .doomscroll > nav { margin: 0; padding: 0 1.5rem; }
+
+  .doomscroll main {
+    grid-template: "tabs" auto "feed" minmax(0, 1fr) / minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  main .tabs {
+    margin: 0;
+    padding-inline: 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    /* fade the edge to show there are more tabs */
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+
+  .clip, .has-list .list { border-radius: 0; }
+  .feed-buttons { display: none; }
+
+  h1 { font-size: 2rem; }
+  .post-title { font-size: 1.625rem; }
+
+  .photos {
+    --row: 60%;
+    gap: 0.5rem;
+  }
+
+  .gallery {
+    --height: calc(60vw - 1.5rem);
+    gap: 0.5rem;
+    width: calc(100% + 3rem);
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+  }
+
+  .banner-pair { width: 100%; }
+  .hero { aspect-ratio: 2 / 1; object-position: 50% 46%; }
+  .home-gallery { --height: 95vw; width: calc(100% + 3rem); }
+
+  /* edge to edge */
+  .reel-row > .video {
+    flex: none;
+    width: calc(100% + 3rem);
+    margin-inline: -1.5rem;
+    border-radius: 0;
+  }
+
+  /* date goes under the title */
+  main .posts a { display: block; }
+  .posts time { display: block; }
+
+  /* taller tap areas */
+  footer { row-gap: 0; }
+  footer a { padding-block: 0.6rem; }
+}
+
+/* Smallest phones */
+@media (max-width: 360px) {
+  footer { column-gap: 0.5rem; font-size: 0.875rem; }
+  body > nav { column-gap: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery { scroll-behavior: auto; }
+  nav a::after, main a, h3 svg, .posts span { transition: none; }
+  main a:not(:where(nav a, .page, h3 a, .side a)):is(:hover, :focus-visible) { transform: none; }
+}
