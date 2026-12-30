@@ -96,6 +96,9 @@ body > nav .site-name {
   line-height: 1.15;
 }
 
+/* the name is not a tab: no underline on hover */
+body > nav .site-name::after { content: none; }
+
 /* Current tab: snug highlight, separate from the larger tap area */
 nav a[aria-current]::before {
   content: "";
