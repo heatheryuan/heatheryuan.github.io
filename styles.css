@@ -847,7 +847,8 @@ main .tabs:empty { display: none; }
 .home-gallery { --extra: 0px; --height: 28rem; margin-bottom: 0.5rem; }
 
 /* Dance: two photos trimmed top and bottom, as wide as the rows above */
-.banner-pair { margin: 2.5rem 0 1.5rem; }
+.banner-pair { flex-wrap: wrap; margin: 2.5rem 0 1.5rem; }
+.banner-pair > * { flex: 1 1 calc(50% - 0.25rem); } /* two to a row */
 
 .banner-pair img {
   aspect-ratio: 5 / 4;
@@ -856,6 +857,8 @@ main .tabs:empty { display: none; }
 }
 
 /* where the dancer is within each photo */
+.banner-pair img[src$="661.jpg"] { object-position: center 64%; }
+.banner-pair img[src$="670.jpg"] { object-position: center 70%; }
 .banner-pair img[src$="662.jpg"] { object-position: center 52%; }
 .banner-pair img[src$="675.jpg"] { object-position: center 60%; }
 
