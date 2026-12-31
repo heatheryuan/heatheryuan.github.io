@@ -877,7 +877,7 @@ body > nav a:has(.scratch.messy)::after { content: none; }
 @media (prefers-reduced-motion: reduce) { .scratch.tangling span:not(.straight), .scratch.tangling span:not(.straight)::after { transition: none; } }
 
 /* homepage banner: shorter, with her still in the middle */
-.hero { aspect-ratio: 3.88; object-position: 50% 48%; }   /* a slim strip: cut just below her feet */
+.hero { aspect-ratio: 3.4; object-position: 50% 44%; }   /* a slim strip: cut just below her feet, some sky above */
 @media (max-width: 600px) { .hero { aspect-ratio: 3 / 1; object-position: 50% 38.5%; } }
 
 /* sub-tabs: highlighted, light on hover and darker when selected; no underline */
@@ -1004,3 +1004,6 @@ footer .copyright { margin: 0 0 0 auto; align-self: center; color: #6B6E86; font
 /* the side tabs hold exactly where they start: they don't slide up as the page scrolls.
    106px = the page's top padding (2rem) plus the name and the space under it. */
 @media (min-width: 601px) { body > nav { top: calc(3rem + 3.6rem); } }
+
+/* when the tabs are across the top (phones), the banner runs edge to edge and fades at top and bottom */
+@media (max-width: 600px) { .hero { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); aspect-ratio: 3 / 1; object-position: 50% 43%; } }   /* feet just clear of the bottom fade */
