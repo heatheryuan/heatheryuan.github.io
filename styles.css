@@ -85,7 +85,7 @@ nav a::after {
   transition: transform 0.3s;
 }
 
-body > nav a[href="doomscroll.html"] {
+body > nav a[href="doomscroll"] {
   font-family: "Embolism Spark", cursive;
   font-size: 1.15em;
   line-height: 1.2;
