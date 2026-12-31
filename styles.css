@@ -1000,3 +1000,7 @@ sup a { scroll-margin-top: 6rem; }   /* jumps land below the name bar */
 }
 
 footer .copyright { margin: 0 0 0 auto; align-self: center; color: #6B6E86; font-size: 0.75rem; }
+
+/* the side tabs hold exactly where they start: they don't slide up as the page scrolls.
+   106px = the page's top padding (2rem) plus the name and the space under it. */
+@media (min-width: 601px) { body > nav { top: calc(3rem + 3.6rem); } }
