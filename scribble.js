@@ -2,7 +2,7 @@
 // one letter at a time, while you hover or focus it, and tangles up again when you
 // leave. On the doomscroll page itself it stays straight.
 (() => {
-  const link = document.querySelector('body > nav a[href="doomscroll.html"]');
+  const link = document.querySelector('body > nav a[href="doomscroll"]');
   if (!link) return;
   const word = link.querySelector('.scratch');
 
