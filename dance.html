@@ -10,14 +10,14 @@
 </head>
 <body>
   <nav aria-label="Main">
-    <a class="site-name" href="index.html">Heather<br>Yuan</a>
+    <a class="site-name" href="index.html">Heather <br>Yuan</a>
     <a href="index.html">home</a>
     <a href="dance.html" aria-current="page">dance</a>
     <a href="modeling.html">modeling</a>
     <a href="writing.html">writing</a>
     <a href="food.html">food</a>
     <a target="_blank" href="https://heatheryuan.com/musings/">notes</a>
-    <a href="doomscroll.html">doomscroll</a>
+    <a href="doomscroll.html"><span class="scratch">doomscroll</span></a>
   </nav>
 
   <main>
@@ -28,25 +28,21 @@
       <iframe class="video" src="https://www.youtube-nocookie.com/embed/-WImsojnSvY" title="Heather Yuan Dance Reel 2026" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
 
-    <h2>resume</h2>
+    <h2>headshot &amp; resume</h2>
     <div class="row resume-row">
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/1jFpyZGYeXcji57f8cS1d82pqVr2Dq_hA/view"><img src="images/dance/headshot.jpg" alt="Heather Yuan headshot, smiling in a black top" width="1440" height="1800"></a>
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/1uv_KGY0vIc5NEtbbGSh7I6_WjhcvQc0m/view"><img src="images/dance-resume.jpg" alt="Heather Yuan performance resume (opens the PDF)" width="1760" height="2200"></a>
+      <div class="card">
+        <a class="page" target="_blank" href="https://drive.google.com/file/d/1jFpyZGYeXcji57f8cS1d82pqVr2Dq_hA/view"><img src="images/dance/headshot.jpg" alt="Heather Yuan headshot, smiling in a black top" width="1440" height="1800"><span class="get" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span></a>
+        <a class="underlined download" target="_blank" href="https://drive.google.com/uc?export=download&amp;id=1jFpyZGYeXcji57f8cS1d82pqVr2Dq_hA">download</a>
+      </div>
+      <div class="card">
+        <a class="page" target="_blank" href="https://drive.google.com/file/d/1uv_KGY0vIc5NEtbbGSh7I6_WjhcvQc0m/view"><img src="images/dance-resume.jpg" alt="Heather Yuan performance resume (opens the PDF)" width="1760" height="2200"><span class="get" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span></a>
+        <a class="underlined download" target="_blank" href="https://drive.google.com/uc?export=download&amp;id=1uv_KGY0vIc5NEtbbGSh7I6_WjhcvQc0m">download</a>
+      </div>
     </div>
 
     <h2>contact</h2>
-    <p>For bookings and castings, email <a href="mailto:heather@heatheryuan.com">heather@heatheryuan.com</a></p>
+    <p>For bookings and castings, email <a class="underlined" href="mailto:heather@heatheryuan.com">heather@heatheryuan.com</a></p>
 
-    <div class="gallery-heading home-arrows wide">
-      <button type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-    </div>
-    <div class="gallery home-gallery wide" tabindex="0" role="region" aria-label="Dance photos, scrolls sideways">
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/19nB8XvKYx4MUcTPnhLhegzEyZYfFUK3N/view"><img src="images/dance/Heather661.jpg" alt="Shoulder stand with legs crossed in heeled boots" width="1200" height="1800" loading="lazy"></a>
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/1_vuj19M-T1b8QEklK_zxX3Mn7WaItNMT/view"><img src="images/dance/Heather670.jpg" alt="Low lunge in heeled boots with one arm overhead" width="1200" height="1800" loading="lazy"></a>
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/1qltkWR1E1O9vfk0cdrhbWcAgQt6_nhyb/view"><img src="images/dance/Heather675.jpg" alt="Balancing on one leg with the other held high behind" width="1200" height="1800" loading="lazy"></a>
-      <a class="page" target="_blank" href="https://drive.google.com/file/d/1tk6MjR_VkVknjVLiu4DcOUHp42pEjDfT/view"><img src="images/dance/Heather662.jpg" alt="Wide split on the floor with one arm overhead" width="1200" height="1800" loading="lazy"></a>
-    </div>
   </main>
 
   <footer class="wide">
@@ -56,7 +52,9 @@
     <a target="_blank" href="https://www.tiktok.com/@heatheryuann">tiktok</a>
     <a target="_blank" href="https://www.youtube.com/@heatheryuann">youtube</a>
     <a target="_blank" href="https://x.com/heatheryuann">twitter</a>
+    <a target="_blank" href="https://www.linkedin.com/in/heatheryuan/">linkedin</a>
   </footer>
-  <script src="gallery.js"></script>
+  <script src="cards.js"></script>
+  <script src="scribble.js"></script>
 </body>
 </html>

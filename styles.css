@@ -1,5 +1,9 @@
 /* Playful font, used only for the doomscroll tab (only those letters are downloaded) */
-@import url('https://fonts.googleapis.com/css2?family=Edu+SA+Beginner&text=doomscrl&display=swap');
+@font-face {
+  font-family: "Embolism Spark";   /* fonts/ has its license */
+  src: url("fonts/Embolism%20Spark.ttf") format("truetype");
+  font-display: swap;
+}
 
 :root {
   --background: #FEFDFA;      /* lightest cream */
@@ -82,8 +86,8 @@ nav a::after {
 }
 
 body > nav a[href="doomscroll.html"] {
-  font-family: "Edu SA Beginner", cursive;
-  font-size: 1.18em;
+  font-family: "Embolism Spark", cursive;
+  font-size: 1.15em;
   line-height: 1.2;
 }
 
@@ -99,15 +103,8 @@ body > nav .site-name {
 /* the name is not a tab: no underline on hover */
 body > nav .site-name::after { content: none; }
 
-/* Current tab: snug highlight, separate from the larger tap area */
-nav a[aria-current]::before {
-  content: "";
-  position: absolute;
-  inset: calc(50% - 0.75rem) -0.3rem;
-  z-index: -1;
-  border-radius: 0.25rem;
-  background: var(--highlight);
-}
+/* Current tab: underlined */
+nav a[aria-current]::after { transform: scaleX(1); }
 
 nav a:not([aria-current]):is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
@@ -125,7 +122,6 @@ main a:not(:where(nav a, .page, h3 a, .side a)) {
 
 main a:not(:where(nav a, .page, h3 a, .side a)):is(:hover, :focus-visible) {
   background: var(--highlight-dark);
-  transform: rotate(1deg);
 }
 
 /* A link with a plain underline instead of the highlight */
@@ -285,10 +281,8 @@ li small {
 
 .posts li {
   padding: 0;
-  border-bottom: 1px solid var(--border);
 }
 
-.posts li:last-child { border-bottom: 0; }  /* the footer line closes the list */
 .posts li::before { content: none; }
 
 main .posts a {
@@ -307,13 +301,8 @@ main .posts a:is(:hover, :focus-visible) {
   transform: none;
 }
 
-/* Same underline as the tabs; also works on titles that wrap */
-.posts span {
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.3s;
-}
-
-main .posts a:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+/* a plain link underline on the title, appearing at once */
+main .posts a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
 
 .posts time {
   flex: none;
@@ -348,7 +337,7 @@ iframe {
 /* flex-grow is each item's width / height */
 .row > *, .pair > * { flex: 0.667 1 0; min-width: 0; }
 .reel-row > .video { flex-grow: 1.778; aspect-ratio: 16 / 9; max-width: none; }
-.resume-row > .page:not(.shot) { flex-grow: 0.8; }
+.resume-row > .card:last-child { flex-grow: 0.8; }
 
 .shot img { width: 100%; border: 0; border-radius: 0.5rem; }
 .resume-row img { width: 100%; }
@@ -508,79 +497,6 @@ footer {
 footer a { text-decoration: none; }
 
 /* Doomscroll: one video per screen, snapping as you scroll */
-.doomscroll {
-  --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 2.5rem, 10rem);
-  /* video width: as tall as fits, leaving 17rem for the arrows and the list */
-  --clip: min((100dvh - 7.5rem) * 9 / 16, 29rem + var(--extra));
-  grid-template: "nav main ." 1fr / minmax(max-content, 1fr) minmax(0, 46rem) minmax(0, 1fr);
-  height: 100dvh;
-  padding-block: 2rem;
-  overflow: hidden;
-}
-
-.doomscroll > nav { top: 0; padding-top: 2rem; }
-.doomscroll main {
-  position: relative;
-  display: grid;
-  grid-template: "tabs tabs tabs" auto "feed buttons list" calc(var(--clip) * 16 / 9) / var(--clip) 2.75rem minmax(0, 1fr);
-  column-gap: 0.75rem;
-  align-content: start;
-  width: calc(100% + var(--extra));
-  min-height: 0;
-}
-
-main .tabs {
-  grid-area: tabs;
-  flex-wrap: nowrap;
-  margin: 0 -0.3rem 0.75rem;
-  padding-inline: 0.3rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar { display: none; }
-
-/* The videos in a series, beside the feed */
-.list {
-  grid-area: list;
-  position: relative;
-  display: none;
-  align-content: start;
-  gap: 0.25rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.has-list .list { display: grid; }
-
-.list button {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.375rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: none;
-  color: var(--accent);
-  font: 0.875rem/1.4 "Manrope", sans-serif;
-  text-align: left;
-  cursor: pointer;
-}
-
-.list button:is(:hover, :focus-visible) { background: var(--panel); }
-.list button[aria-current] { background: var(--highlight); }
-
-.list img {
-  flex: none;
-  width: 3.25rem;
-  height: 4.5rem;
-  border-radius: 0.25rem;
-  object-fit: cover;
-}
-
-.list-button { display: none; }
-
 .hidden-title {
   position: absolute;
   width: 1px;
@@ -588,6 +504,21 @@ main .tabs {
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* doomscroll: one tall video at a time, with arrows beside it */
+.doomscroll { height: 100dvh; overflow: hidden; }
+
+.doomscroll main {
+  --clip: min((100dvh - 4rem) * 9 / 16, 100vw - 14rem, 42rem);
+  position: relative;
+  display: grid;
+  grid-template: "feed buttons" calc(var(--clip) * 16 / 9) / var(--clip) 2.75rem;
+  column-gap: 0.75rem;
+  justify-content: center;
+  align-content: start;
+  width: 100%;
+  min-height: 0;
 }
 
 .feed {
@@ -599,31 +530,21 @@ main .tabs {
   overscroll-behavior: contain;
   outline: none;
 }
-
 .feed::-webkit-scrollbar { display: none; }
 
 .clip {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: 0.75rem;
-  background: #000 center / cover no-repeat;
+  background: #000;
   color: #fff;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
-.clip iframe {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  border-radius: 0;
-  opacity: 0;  /* the cover shows until the video starts */
-}
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-.clip.started iframe { opacity: 1; }
-
-/* Covers the player so swipes scroll the feed; tap to pause */
+/* covers the video: tap to pause */
 .clip .tap {
   position: absolute;
   inset: 0;
@@ -636,81 +557,27 @@ main .tabs {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-
-.clip .tap svg {
-  width: 4rem;
-  height: 4rem;
-  fill: currentColor;
-  opacity: 0;
-  filter: drop-shadow(0 0 0.5rem rgb(0 0 0 / 0.4));
-}
-
+.clip .tap svg { width: 4rem; height: 4rem; fill: currentColor; opacity: 0; filter: drop-shadow(0 0 0.5rem rgb(0 0 0 / 0.4)); }
 .clip.paused .tap svg { opacity: 0.85; }
 
-.clip .oops {
-  display: none;
-  max-width: 14rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  background: rgb(0 0 0 / 0.8);
-  font: 0.875rem/1.45 "Manrope", sans-serif;
-}
+.clip .side { position: absolute; top: 0.5rem; right: 0.5rem; }
+.clip .all { position: absolute; top: 0.5rem; left: 0.5rem; }
+.clip .out { position: absolute; right: 0.5rem; bottom: 0.5rem; }
 
-.clip.failed .tap svg { display: none; }
-.clip.failed .oops { display: block; }
-
-.clip .info {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 4rem 4.5rem 1.25rem 1rem;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.65));
-  font-size: 0.875rem;
-  line-height: 1.45;
-  pointer-events: none;
-}
-
-.clip .info p { margin: 0; }
-
-.clip .caption {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow-wrap: anywhere;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.clip .caption.open {
-  display: block;
-  max-height: 40vh;
-  overflow-y: auto;
-}
-
-.clip time { font-size: 0.8125rem; opacity: 0.8; }
-
-.clip .side {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 1.25rem;
-  display: grid;
-  gap: 0.75rem;
-}
-
-main .clip .side :is(a, button) {
+.clip .side button, .clip .all, main .clip .out {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.45);
+  background: none;
   color: #fff;
   cursor: pointer;
+  filter: drop-shadow(0 0 0.25rem rgb(0 0 0 / 0.7));
 }
 
-.clip .side svg, .feed-buttons svg {
+.clip .side svg, .clip .out svg, .feed-buttons svg, .grid-popup .close svg {
   width: 1.25rem;
   height: 1.25rem;
   fill: none;
@@ -718,129 +585,85 @@ main .clip .side :is(a, button) {
   stroke-width: 1.25;
 }
 
+/* filled icons: the grid squares and the speaker */
+.clip .all .solid { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.clip .side svg { fill: currentColor; }
+
 .sound-on .side .off, .feed:not(.sound-on) .side .on { display: none; }
 
-.clip .unmute {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 1.5rem;
-  background: var(--highlight);
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-}
-
-.sound-chosen .unmute { display: none; }
-
-.clip .progress {
+.progress {
   position: absolute;
   inset: auto 0 0;
   height: 3px;
-  background: #fff;
+  background: var(--highlight);
   transform: scaleX(0);
   transform-origin: left;
 }
 
-.clip.end {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  background: var(--panel);
-  color: var(--text);
-  text-align: center;
-}
+.feed-buttons { grid-area: buttons; align-self: center; display: grid; gap: 0.5rem; }
 
-.clip.end p { margin: 0; }
-
-.clip.end button {
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 0.25rem;
-  background: var(--highlight);
-  color: var(--accent);
-  font: inherit;
-  cursor: pointer;
-}
-
-.feed-buttons {
-  grid-area: buttons;
-  align-self: center;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.feed-buttons button {
+.feed-buttons button, .grid-popup .close {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--highlight);
+  background: none;
   color: var(--accent);
   cursor: pointer;
 }
-
 .feed-buttons button:disabled { opacity: 0.4; cursor: default; }
 
 /* swiping is enough on touch screens */
-@media (pointer: coarse) { .feed-buttons { visibility: hidden; } }
+@media (pointer: coarse) { .feed-buttons [data-step] { visibility: hidden; } }
 
-/* Not enough room beside the video: the list opens over it instead */
-@media (max-width: 960px) {
-  .doomscroll main {
-    --clip: min((100dvh - 7.5rem) * 9 / 16, 100vw - 14rem);
-    grid-template-columns: var(--clip) 2.75rem;
-    grid-template-areas: "tabs tabs" "feed buttons";
-    justify-content: start;
-    width: 100%;
-  }
-
-  .has-list .list {
-    grid-area: feed;
-    z-index: 1;
-    display: none;
-    padding: 4.5rem 1rem 1rem;
-    border-radius: 0.75rem;
-    background: var(--background);
-  }
-
-  .list-open .list { display: grid; }
-
-  .has-list .list-button {
-    grid-area: feed;
-    z-index: 2;
-    display: block;
-    place-self: start end;
-    min-height: 2.75rem;
-    margin: 1rem;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: 1.5rem;
-    background: var(--highlight);
-    color: var(--accent);
-    font: inherit;
-    cursor: pointer;
-  }
+/* the pop-up grid of every video: covers floating on a dimmed, blurred page */
+.grid-popup {
+  width: min(39rem, calc(100vw - 1.5rem));
+  height: calc(100dvh - 7rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
 }
+.grid-popup::backdrop { background: rgb(254 253 250 / 0.3); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }  /* a light cream veil: the page shows through, blurred */
+.grid-popup .panel { height: 100%; overflow: hidden; }
+.grid-popup .close { position: absolute; right: -0.75rem; bottom: 100%; color: var(--accent); }
 
-/* Without series tabs: a taller video, centered */
-main .tabs:empty { display: none; }
-
-@media (min-width: 601px) {
-  .doomscroll:has(.tabs:empty) main {
-    --clip: min((100dvh - 4rem) * 9 / 16, 100vw - 14rem, 42rem);
-    grid-template: "feed buttons" calc(var(--clip) * 16 / 9) / var(--clip) 2.75rem;
-    justify-content: center;
-    width: 100%;
-  }
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: max-content;   /* keeps covers full height, so the grid scrolls */
+  align-content: start;
+  gap: 0.375rem;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
+.tiles::-webkit-scrollbar { display: none; }
+.tiles button {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: 0.75rem/1.35 "Manrope", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.tiles img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }  /* cropped like the TikTok profile grid */
+.tiles span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 0.5rem 0.5rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+}
+.tiles button:focus-visible { outline: 2px solid var(--highlight-dark); outline-offset: -2px; }
 
 /* Homepage: one large photo across the top */
 .hero {
@@ -855,12 +678,10 @@ main .tabs:empty { display: none; }
 }
 
 /* Homepage and dance carousels: stay within the content column */
-.home-arrows { justify-content: flex-end; margin-top: 2rem; }
 .home-gallery { --extra: 0px; --height: 28rem; margin-bottom: 0.5rem; }
 
 /* Dance carousel ends where the reel and resume rows end */
 @media (min-width: 601px) {
-  .gallery-heading.wide,
   .gallery.wide {
     --extra: clamp(0px, min((100vw - 46rem) / 2, 94vw - 51.6rem) - 2.5rem, 16rem);
     width: calc(100% + var(--extra));
@@ -894,28 +715,11 @@ main .tabs:empty { display: none; }
   body > nav .site-name { flex-basis: 100%; margin-bottom: 0; }
 
   /* the feed fills the screen under the tabs */
-  .doomscroll {
-    grid-template: "nav" auto "main" 1fr / minmax(0, 1fr);
-    padding: 0.5rem 0 0;
-  }
-
+  .doomscroll { grid-template: "nav" auto "main" 1fr / minmax(0, 1fr); padding: 0.5rem 0 0; }
   .doomscroll > nav { margin: 0; padding: 0 1.5rem; }
-
-  .doomscroll main {
-    grid-template: "tabs" auto "feed" minmax(0, 1fr) / minmax(0, 1fr);
-    align-content: stretch;
-  }
-
-  main .tabs {
-    margin: 0;
-    padding-inline: 1.5rem 4rem;
-    border-top: 1px solid var(--border);
-    /* fade the edge to show there are more tabs */
-    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
-  }
-
-  .clip, .has-list .list { border-radius: 0; }
+  .doomscroll main { grid-template: "feed" minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
   .feed-buttons { display: none; }
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: 0.25rem; }
 
   h1 { font-size: 2rem; }
   .post-title { font-size: 1.625rem; }
@@ -961,7 +765,214 @@ main .tabs:empty { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .menu { transition: none !important; }
   .gallery { scroll-behavior: auto; }
   nav a::after, main a, h3 svg, .posts span { transition: none; }
   main a:not(:where(nav a, .page, h3 a, .side a)):is(:hover, :focus-visible) { transform: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Wide layout: tabs down the left, content out to the right edge.
+   --------------------------------------------------------------------------- */
+
+/* carousels have no scrollbar */
+.gallery { scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery[data-drift] { scroll-snap-type: none; scroll-behavior: auto; }
+.gallery[data-drift] img { -webkit-user-drag: none; }
+
+/* carousels: photos sit close together, the same on the homepage and brand strips */
+.gallery.gallery { gap: 0.375rem; }
+.gallery.home-gallery { margin-top: 0.75rem; }
+
+/* no rubber-band bounce, which moved the page but not the tabs */
+html { overscroll-behavior-y: none; }
+
+/* corners: photos and embeds are square; highlights, buttons and the rest are rounded */
+img, iframe { border-radius: 0 !important; }
+main a:not(.page, h3 a), nav a::before { border-radius: 0.25rem !important; }
+
+/* reel and resume share one centred width */
+.row { max-width: 50rem; margin-inline: auto; }
+
+/* headshot and resume together are as wide as the reel */
+@media (min-width: 851px) {
+  .resume-row { gap: 2rem; }
+  .resume-row > .card, .resume-row > .card:last-child { flex: 1 1 0; }
+}
+
+/* everything else spans the column */
+.row, .pair, footer.wide,
+.gallery, .home-gallery,
+.gallery-heading.wide, .gallery.wide { --extra: 0px; }
+
+/* the comp card is a tall page: keep all of it in view */
+main > .card { width: 100%; margin: 1rem auto; } /* clickable area = the card */
+main > .card img { display: block; width: 100%; height: auto; }
+
+.hero { max-height: 75vh; }
+
+@media (min-width: 601px) {
+  body {
+    --side: 7.5rem;               /* width of the tabs column */
+    grid-template: "nav main" 1fr "nav footer" auto / var(--side) minmax(0, 1fr);
+    padding: 2rem 2rem 2rem 1.5rem;
+  }
+  body { padding-inline: clamp(1.5rem, 4vw, 4rem); }  /* same margin both sides */
+  body > nav { top: 2rem; justify-self: start; margin-right: 0; }
+
+  .gallery { --height: clamp(20rem, 24vw, 26rem); }
+  .home-gallery, .gallery.wide { --height: clamp(22rem, 32vw, min(34rem, 70vh)); }
+
+  .doomscroll {
+    grid-template: "nav main" minmax(0, 1fr) / var(--side) minmax(0, 1fr);
+    padding: 1rem clamp(1.5rem, 4vw, 4rem);
+  }
+  .doomscroll > nav { top: 0; padding-top: 1rem; }
+  .doomscroll main { width: 100%; }
+  .doomscroll main { --clip: min((100dvh - 2rem) * 9 / 16, 100vw - var(--side) - 8rem, 42rem); }
+}
+
+@media (min-width: 1000px) {
+  body { font-size: 1rem; }
+  nav { font-size: 1.125rem; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  header h4.intro { font-size: 1.5rem; }
+  .photos { --row: 32%; }
+}
+
+/* headings sit close to what they head, like "Hello!" above the intro line */
+main :is(h1, h2, h4:not(.intro)) { margin-bottom: 0.25rem; }
+main :is(h1, h2, h4:not(.intro)) + :is(p, ul, ol) { margin-top: 0; }
+main :is(h1, h2) + :is(.row, .card, .photos) { margin-top: 0.25rem; }
+.gallery-heading { margin-bottom: 0; }
+
+/* the welcome line and the paragraph after it read as one section */
+main header:has(.intro) { margin-bottom: 0; }
+main header:has(.intro) + p { margin-top: 0.25rem; }
+
+/* text sits a little inside the edges of the photos and carousels */
+@media (min-width: 1000px) {
+  main > :not(.hero, .photos, .gallery, .row, .card, .page, header, .doomscroll *),
+  main > header > :not(.hero),
+  main > nav,
+  footer { margin-inline: clamp(1.5rem, 5vw, 5rem); }
+  .doomscroll main > * { margin-inline: 0; }
+}
+
+@media (max-width: 600px) {
+  .home-gallery { --height: 95vw; }
+}
+
+/* the dance footer had a fixed width, which the inset above pushed off the page */
+footer.wide { width: auto; }
+
+/* the doomscroll tab: its letters are mangled until scribble.js straightens them */
+.scratch { display: inline-block; white-space: nowrap; }
+.scratch span {
+  display: inline-block;
+}
+.scratch.messy span:not(.straight) {
+  transform: translate(var(--pull), var(--drop)) rotate(var(--turn)) skewX(var(--lean)) scale(var(--wide), var(--tall));
+  filter: url("#bend");
+}
+/* tangling back up: a slide into the mess rather than a jump (unravelling still snaps) */
+.scratch.tangling span:not(.straight) { transition: transform 0.8s ease-in-out, filter 0.8s allow-discrete; }
+/* its underline belongs to the letters: each one carries a piece, which arrives with the letter
+   and crumples away with it, so there is no separate line to animate */
+body > nav a:has(.scratch.messy)::after { content: none; }
+.scratch.messy span { position: relative; }
+.scratch.messy span::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(50% - 0.7rem); height: 1px; background: currentColor; opacity: 0; }
+.scratch.messy span.straight::after { opacity: 1; }
+.scratch.tangling span:not(.straight)::after { transition: opacity 0.8s ease-in; }
+@media (hover: none) { .scratch.messy span::after { content: none; } }  /* phones: no hover, no hover line */
+@media (prefers-reduced-motion: reduce) { .scratch.tangling span:not(.straight), .scratch.tangling span:not(.straight)::after { transition: none; } }
+
+/* homepage banner: shorter, with her still in the middle */
+.hero { aspect-ratio: 13 / 4; object-position: 50% 49.5%; }
+@media (max-width: 600px) { .hero { aspect-ratio: 5 / 2; object-position: 50% 47%; } }
+
+/* sub-tabs: highlighted, light on hover and darker when selected; no underline */
+main nav:not([aria-label="Back"]) a::after { content: none; }
+/* always there but invisible, so the highlight can fade in and out */
+main nav:not([aria-label="Back"]) a::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.65rem) -0.25rem;
+  z-index: -1;
+  background: var(--highlight);
+  opacity: 0;
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+main nav:not([aria-label="Back"]) a:is(:hover, :focus-visible, [aria-current])::before { opacity: 1; }
+main nav:not([aria-label="Back"]) a[aria-current]::before { background: var(--highlight-dark); }
+@media (prefers-reduced-motion: reduce) { main nav:not([aria-label="Back"]) a::before { transition: none; } }
+
+/* the video grid: centred on screen, covers lined up along the top */
+.doomscroll main > .grid-popup { margin: auto; }
+
+/* the video player and the covers in its popup are rounded too */
+.clip { border-radius: 0.625rem !important; }
+.grid-popup .panel, .tiles button { border-radius: 0.375rem !important; }
+
+/* sub-tabs are smaller than the main tabs */
+main nav:not([aria-label="Back"]) a { font-size: 0.9375rem; }
+main .posts a { padding-block: 0.6rem; }
+.posts li { border-bottom: 1px solid var(--border); }
+.posts li:last-child { border-bottom: 0; }  /* the footer line closes the list */
+
+/* narrow covers on phones: smaller titles so they hide less of the picture */
+@media (max-width: 600px) { .tiles button { font-size: 0.625rem; line-height: 1.25; } .tiles span { padding: 1.25rem 0.3rem 0.3rem; } }
+
+/* main tabs in the text color, the name a little bigger, bold and orange */
+body > nav a { color: var(--text); }
+body > nav a::after { background: var(--text); }
+body > nav .site-name { color: var(--warm); font-size: 1.6rem; font-weight: 800; }
+
+/* tabs across the top (phones): the name fits on one line */
+@media (max-width: 600px) { body > nav .site-name br { display: none; } }
+
+/* a slightly narrower page (same margin both sides), with more room beside the tabs */
+@media (min-width: 601px) {
+  body, .doomscroll { padding-inline: clamp(1.5rem, 6vw, 7rem); column-gap: clamp(1rem, 2.5vw, 2.5rem); }
+}
+
+/* modeling: portfolio and brand strips line up with the text, not the banner width */
+@media (min-width: 1000px) {
+  main > .photos, main > .gallery:not(.home-gallery) { margin-inline: clamp(1.5rem, 5vw, 5rem); }
+  main > .gallery.gallery:not(.home-gallery) { width: auto; }
+}
+
+/* subtitles and sub-tabs in the text color, so only page titles are orange */
+main :is(h2, h4:not(.intro)) { color: var(--text); }
+main nav:not([aria-label="Back"]) a { color: var(--text); }
+
+/* the "now page" note (and recipe dates): a lighter shade of the text color; its link is an ordinary highlighted one */
+main p.updated { color: #6B6E86; }
+
+/* the rotating words are quiet links: they look like plain words, only the cursor gives them away */
+main .roles a,
+main .roles a:is(:hover, :focus-visible) { display: inline; padding: 0; background: none; color: inherit; line-height: inherit; transform: none; text-decoration: none; }
+
+/* headshot, resume and comp card: clicking downloads. On hover the card lifts and says so. */
+.card > .page { position: relative; margin: 0; transition: transform 0.2s ease; }
+.get { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(30 35 64 / 0.3); border-radius: 0; opacity: 0; transition: opacity 0.2s ease; }
+.get svg { box-sizing: border-box; width: 3.5rem; height: 3.5rem; padding: 0.9rem; border-radius: 50%; background: var(--background); color: var(--text); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.card > .page:is(:hover, :focus-visible) { transform: translateY(-4px) scale(1.02); }
+.card > .page:is(:hover, :focus-visible) .get { opacity: 1; }
+/* phones have no hover: no overlay there, just a "download" link under each picture */
+.card > a.download { display: none; }
+@media (hover: none) {
+  .get { display: none; }
+  .card { text-align: center; }
+  main .card > a.download { display: inline-block; margin-top: 0.25rem; padding: 0.5rem 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .card > .page, .get { transition: none; } .card > .page:is(:hover, :focus-visible) { transform: none; } }
+
+/* the comp card is the same size as the resume */
+@media (min-width: 851px) { main > .card.comp { width: min(24rem, (100% - 2rem) / 2); } }
+@media (min-width: 601px) and (max-width: 850px) { main > .card.comp { width: 100%; } }
+
+/* brand names in the text color too; the arrow beside each is enough to show it links out */
+main h3 { color: var(--text); }

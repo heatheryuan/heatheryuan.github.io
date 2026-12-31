@@ -10,14 +10,14 @@
 </head>
 <body>
   <nav aria-label="Main">
-    <a class="site-name" href="index.html">Heather<br>Yuan</a>
+    <a class="site-name" href="index.html">Heather <br>Yuan</a>
     <a href="index.html" aria-current="page">home</a>
     <a href="dance.html">dance</a>
     <a href="modeling.html">modeling</a>
     <a href="writing.html">writing</a>
     <a href="food.html">food</a>
     <a target="_blank" href="https://heatheryuan.com/musings/">notes</a>
-    <a href="doomscroll.html">doomscroll</a>
+    <a href="doomscroll.html"><span class="scratch">doomscroll</span></a>
   </nav>
 
   <main>
@@ -25,7 +25,7 @@
       <img class="hero" src="images/hero.jpg" alt="Heather crouching on a sea cliff at sunset beside a phone on a tripod" width="2400" height="1800">
       <div>
         <h1>Hello!</h1>
-        <h4 class="intro">I'm Heather and I'm a <span class="sr-only">software engineer, dancer, model, creator, learner and food-enthusiast</span><span class="roles" aria-hidden="true"><span class="on">software engineer</span><span>dancer</span><span>model</span><span>creator</span><span>food-enthusiast</span><span>learner</span></span></h4>
+        <h4 class="intro">I'm Heather and I'm a <span class="sr-only">software engineer, dancer, model, creator, learner and food-enthusiast</span><span class="roles" aria-hidden="true"><span class="on"><a target="_blank" tabindex="-1" href="https://www.linkedin.com/in/heatheryuan/">software engineer</a></span><span><a tabindex="-1" href="dance.html">dancer</a></span><span><a tabindex="-1" href="modeling.html">model</a></span><span><a tabindex="-1" href="doomscroll.html">creator</a></span><span><a tabindex="-1" href="food.html">food-enthusiast</a></span><span><a target="_blank" tabindex="-1" href="https://heatheryuan.com/musings/">learner</a></span></span></h4>
         <p>Welcome to my digital home!</p>
       </div>
     </header>
@@ -42,7 +42,7 @@
       <h4>previously...</h4>
       <ul>
         <li>based in sf</li>
-        <li>danced with popmart at the macy's 100th thanksgiving parade</li>
+        <li>danced with <a target="_blank" href="https://www.popmart.com/us/news/pop-mart-returns-to-the-100th-macy-s-thanksgiving-day-parade-with-broadway-star-derek-klena">POPMART at the Macy's 100th Thanksgiving Parade</a></li>
         <li>hosted a third space at my semi-weekly home bakeshop, <span class="nowrap"><a target="_blank" href="https://luma.com/floreia-bakeshop">Floreia Bakeshop</a></span></li>
         <li>experimented with fusion cuisine at <a target="_blank" href="https://heatheryuan.com/musings/food/dinner-at-cheddar's">Cheddar's</a></li>
         <li>graduated from uc berkeley in computer science</li>
@@ -50,16 +50,26 @@
       <p class="updated">This is a <a target="_blank" href="https://nownownow.com/about">now</a> page. Last updated: 12/30/2026</p>
     </section>
 
-    <div class="gallery-heading home-arrows">
-      <button type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-    </div>
-    <div class="gallery home-gallery" tabindex="0" role="region" aria-label="Photos, scrolls sideways">
-      <a class="page" target="_blank" href="images/home/cafe.jpg"><img src="images/home/cafe.jpg" alt="Sitting at a cafe table in a white shirt" width="1000" height="1500" loading="lazy"></a>
-      <a class="page" target="_blank" href="images/home/night-out.jpg"><img src="images/home/night-out.jpg" alt="Smiling outside in the evening in a cream jacket" width="1125" height="1500" loading="lazy"></a>
-      <a class="page" target="_blank" href="images/home/shoulder-stand.jpg"><img src="images/home/shoulder-stand.jpg" alt="A shoulder stand with legs crossed" width="1000" height="1500" loading="lazy"></a>
-      <a class="page" target="_blank" href="images/home/indoors.jpg"><img src="images/home/indoors.jpg" alt="Resting chin on hand in a navy shirt" width="1125" height="1500" loading="lazy"></a>
-      <a class="page" target="_blank" href="images/home/leg-hold.jpg"><img src="images/home/leg-hold.jpg" alt="Balancing on one leg with the other held high" width="1000" height="1500" loading="lazy"></a>
+    <div class="gallery home-gallery" data-drift tabindex="0" role="region" aria-label="Photos, scrolls sideways">
+      <a class="page" target="_blank" href="images/home/cafe.jpg"><img src="images/home/cafe.jpg" alt="Sitting at a cafe table in a white shirt" width="1000" height="1500" decoding="async"></a>
+      <a class="page" target="_blank" href="images/home/night-out.jpg"><img src="images/home/night-out.jpg" alt="Smiling outside in the evening in a cream jacket" width="1125" height="1500" decoding="async"></a>
+      <a class="page" target="_blank" href="images/home/portrait.jpg"><img
+       src="images/home/portrait.jpg" alt="Close-up portrait lying down, with a flower in her hair" width="933" height="1400" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/shoulder-stand.jpg"><img src="images/home/shoulder-stand.jpg" alt="A shoulder stand with legs crossed" width="1000" height="1500" decoding="async"></a>
+      <a class="page" target="_blank" href="images/home/grad-sash.jpg"><img
+       src="images/home/grad-sash.jpg" alt="In a white dress and Berkeley class of 2024 graduation stole" width="1440" height="1800" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/indoors.jpg"><img src="images/home/indoors.jpg" alt="Resting chin on hand in a navy shirt" width="1125" height="1500" decoding="async"></a>
+      <a class="page" target="_blank" href="images/home/parade.jpg"><img
+       src="images/home/parade.jpg" alt="Posing in costume in front of the Pop Mart float at the Thanksgiving parade" width="1350" height="1800" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/grad-cap.jpg"><img
+       src="images/home/grad-cap.jpg" alt="Holding a graduation cap among classmates in gowns" width="1350" height="1800" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/leg-hold.jpg"><img src="images/home/leg-hold.jpg" alt="Balancing on one leg with the other held high" width="1000" height="1500" decoding="async"></a>
+      <a class="page" target="_blank" href="images/home/grad-toss.jpg"><img
+       src="images/home/grad-toss.jpg" alt="Sitting on a stone ledge in a white dress, holding a graduation stole up high" width="1200" height="1800" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/cliffs.jpg"><img
+       src="images/home/cliffs.jpg" alt="Wrapped in a scarf in front of sea cliffs at sunset" width="1350" height="1800" loading="lazy"></a>
+      <a class="page" target="_blank" href="images/home/dinner.jpg"><img
+       src="images/home/dinner.jpg" alt="Smiling over a glass of white wine at dinner" width="1350" height="1800" loading="lazy"></a>
     </div>
   </main>
 
@@ -70,8 +80,10 @@
     <a target="_blank" href="https://www.tiktok.com/@heatheryuann">tiktok</a>
     <a target="_blank" href="https://www.youtube.com/@heatheryuann">youtube</a>
     <a target="_blank" href="https://x.com/heatheryuann">twitter</a>
+    <a target="_blank" href="https://www.linkedin.com/in/heatheryuan/">linkedin</a>
   </footer>
-  <script src="gallery.js"></script>
   <script src="roles.js"></script>
+  <script src="gallery.js"></script>
+  <script src="scribble.js"></script>
 </body>
 </html>

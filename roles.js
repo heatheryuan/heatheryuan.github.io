@@ -8,7 +8,7 @@ if (roles.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     roles[current].className = 'on';
     const previous = (current + roles.length - 1) % roles.length;
     setTimeout(() => roles[previous].className = '', 500);
-  }, 3000);
+  }, 2200);
 }
 
 const wave = document.querySelector('.wave-emoji');

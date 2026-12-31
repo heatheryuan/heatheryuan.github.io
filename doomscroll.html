@@ -10,30 +10,34 @@
 </head>
 <body class="doomscroll">
   <nav aria-label="Main">
-    <a class="site-name" href="index.html">Heather<br>Yuan</a>
+    <a class="site-name" href="index.html">Heather <br>Yuan</a>
     <a href="index.html">home</a>
     <a href="dance.html">dance</a>
     <a href="modeling.html">modeling</a>
     <a href="writing.html">writing</a>
     <a href="food.html">food</a>
     <a target="_blank" href="https://heatheryuan.com/musings/">notes</a>
-    <a href="doomscroll.html" aria-current="page">doomscroll</a>
+    <a href="doomscroll.html" aria-current="page"><span class="scratch">doomscroll</span></a>
   </nav>
 
   <main>
     <h1 class="hidden-title">doomscroll.</h1>
-    <nav class="tabs" aria-label="Series"></nav>
-    <div class="feed" tabindex="0" role="region" aria-label="TikTok videos, scroll down for the next one"></div>
+    <div class="feed" tabindex="0" role="region" aria-label="Videos, scroll down for the next one"></div>
     <div class="feed-buttons">
       <button type="button" data-step="-1" aria-label="Previous video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
       <button type="button" data-step="1" aria-label="Next video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
     </div>
-    <button type="button" class="list-button" aria-expanded="false"></button>
-    <div class="list" role="region" aria-label="Videos in this series"></div>
+    <dialog class="grid-popup" aria-label="All videos">
+      <div class="panel">
+        <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        <div class="tiles"></div>
+      </div>
+    </dialog>
     <noscript><p>These videos need JavaScript. You can also watch them on <a target="_blank" href="https://www.tiktok.com/@heatheryuann">TikTok</a>.</p></noscript>
   </main>
 
   <script src="doomscroll-videos.js"></script>
   <script src="doomscroll.js"></script>
+  <script src="scribble.js"></script>
 </body>
 </html>
