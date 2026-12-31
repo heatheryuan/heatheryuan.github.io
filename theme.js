@@ -14,7 +14,7 @@
   device.addEventListener('change', apply);
   addEventListener('pageshow', apply);   // coming back with the back button
 
-  const FADE = 400;                       // each fade's own length
+  const FADE = 700;                       // each fade's own length
   const fadeIn = (el, delay) =>           // from nothing to however visible it normally is
     el.animate([{ opacity: 0, offset: 0 }], { duration: FADE, delay, easing: 'ease-out', fill: 'backwards' }).finished;
 
@@ -41,11 +41,9 @@
     return [...found, ...[...document.querySelectorAll('body > footer')].map(el => [el])];
   };
 
-  // Name and tabs first, the tabs one after another; as they finish, the content, section by section.
-  const arrive = () => {
-    const tabs = [...document.querySelectorAll('body > nav > a')];
-    const all = [fadeIn(document.querySelector('.site-name'), 0), ...tabs.map((tab, i) => fadeIn(tab, i * 70))];
-    const start = (tabs.length - 1) * 70;   // as the last tab starts, so the two overlap
+  // The page content, section by section, starting after `start` ms.
+  const arrive = start => {
+    const all = [];
 
     // sections below the screen all share the last turn
     const content = sections().map(parts => ({ parts, top: Math.min(Math.round(parts[0].getBoundingClientRect().top), innerHeight) }));
@@ -71,13 +69,35 @@
         { maskSize: ['0px 0px', `${size}px ${size}px`],
           maskPosition: [`${x}px ${y}px`, `${x - size / 2}px ${y - size / 2}px`] },
         { duration: 1100, easing: 'ease-in-out', fill: 'forwards' });
-      // don't wait for the last corner: the page starts coming in as the spread settles
-      await new Promise(done => setTimeout(done, 750));
+      // The name and tabs don't wait for the spread to finish: copies of both, in the new colours,
+      // fade in on top together, and the real ones take their place when the colours switch.
+      const wait = ms => new Promise(done => setTimeout(done, ms));
+      await wait(700);
+      const originals = [...document.querySelectorAll('body > .site-name, body > nav')];
+      const arriving = originals.map(el => {
+        const spot = el.getBoundingClientRect();
+        const copy = el.cloneNode(true);
+        copy.classList.add('arriving', theme);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        Object.assign(copy.style, { left: `${spot.left + scrollX}px`, top: `${spot.top + scrollY}px`,
+          width: `${spot.width}px`, height: `${spot.height}px` });
+        document.body.append(copy);
+        // the name as one piece, the tabs one after another
+        const parts = copy.matches('nav') ? [...copy.children] : [copy];
+        return { el, copy, done: Promise.all(parts.map((part, i) => fadeIn(part, i * 70))) };
+      });
+      await wait(250);
+      originals.forEach(el => el.style.visibility = 'hidden');
       show(theme);
-      // the page comes in on the new background
-      const arrived = arrive();
+      const content = arrive(170);    // as the last tab starts, so the two overlap
       wash.remove();   // same colour as the page now, so this doesn't show
-      await arrived;
+      await Promise.all(arriving.map(async ({ el, copy, done }) => {
+        await done;
+        el.style.removeProperty('visibility');
+        copy.remove();
+      }));
+      await content;
     } finally {
       show(theme);
       wash.remove();

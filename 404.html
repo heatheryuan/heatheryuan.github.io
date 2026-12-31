@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Heather Yuan</title>
+  <script>
+    // The notes site moved from /musings to /notes: send old links to the same page there.
+    if (/^\/musings(\/|$)/.test(location.pathname))
+      location.replace(location.pathname.replace('/musings', '/notes') + location.search + location.hash);
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 4rem 1.5rem; text-align: center; font-family: sans-serif; background: #FEFDFA; color: #1E2340; }
+    a { color: #3D4FB8; display: inline-block; padding: 0.6rem; }
+    @media (prefers-color-scheme: dark) { body { background: #1C202B; color: #E6E4DF; } a { color: #A8B6CF; } }
+  </style>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p><a href="/">heatheryuan.com</a> <a href="/notes/">notes</a></p>
+</body>
+</html>
