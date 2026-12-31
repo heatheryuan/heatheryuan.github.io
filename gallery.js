@@ -15,11 +15,12 @@ document.querySelectorAll('.gallery-heading + .gallery').forEach(gallery => {
 });
 
 // Homepage carousel: drifts to one end, rests, then drifts back. Trackpads and
-// fingers scroll it natively (no lag); the drift steps aside while they do, then
-// carries on the way you were going. A mouse can also drag it.
+// fingers scroll it natively (no lag); the drift waits until a moment after you stop,
+// then carries on the way you were going. A mouse can also drag it.
 const CRUISE = 30;    // pixels per second
 const REST = 1500;    // milliseconds to wait at each end
-const IDLE = 60;      // milliseconds of stillness that count as letting go
+const START = 500;    // and before it first sets off
+const IDLE = 900;     // how long it stays put after you stop scrolling or dragging it
 document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -30,7 +31,7 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
   new IntersectionObserver((entries, seen) => {
     if (!entries[0].isIntersecting) return;
     seen.disconnect();
-    if (waitUntil === Infinity) waitUntil = performance.now() + REST;
+    if (waitUntil === Infinity) waitUntil = performance.now() + START;
   }, { threshold: 0.5 }).observe(gallery);
   let userAt = -Infinity;  // when it was last moved by hand
   let touching = false;
@@ -77,6 +78,7 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
     if (moved < 4 && Math.abs(dx) < 4) return;          // still just a click
     if (moved < 4) gallery.setPointerCapture(e.pointerId);
     moved += Math.abs(dx);
+    userAt = performance.now();
     pointer.x = e.clientX;
     move(position + dx);
     follow(dx);
@@ -92,9 +94,8 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
     const elapsed = Math.min(now - (last ?? now), 100) / 1000;
     last = now;
     const keyboard = gallery.matches(':focus-visible') || gallery.querySelector(':focus-visible');
-    const held = touching || now - userAt < IDLE;
+    const held = touching || pointer || now - userAt < IDLE;
     if (limit() > 1 && !keyboard && !held && now >= waitUntil) {
-      // while the mouse holds it, the drift carries on underneath
       move(position + direction * CRUISE * elapsed);
       if ((position >= limit() - 0.5 && direction > 0) || (position <= 0 && direction < 0)) {
         direction = -direction;

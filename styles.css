@@ -91,18 +91,6 @@ body > nav a[href="doomscroll.html"] {
   line-height: 1.2;
 }
 
-/* Name above the tabs */
-body > nav .site-name {
-  margin-bottom: 0.75rem;
-  color: var(--warm);
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-/* the name is not a tab: no underline on hover */
-body > nav .site-name::after { content: none; }
-
 /* Current tab: underlined */
 nav a[aria-current]::after { transform: scaleX(1); }
 
@@ -712,7 +700,6 @@ footer a { text-decoration: none; }
     margin: 0 0 1.5rem;
   }
 
-  body > nav .site-name { flex-basis: 100%; margin-bottom: 0; }
 
   /* the feed fills the screen under the tabs */
   .doomscroll { grid-template: "nav" auto "main" 1fr / minmax(0, 1fr); padding: 0.5rem 0 0; }
@@ -879,19 +866,19 @@ footer.wide { width: auto; }
 }
 /* tangling back up: a slide into the mess rather than a jump (unravelling still snaps) */
 .scratch.tangling span:not(.straight) { transition: transform 0.8s ease-in-out, filter 0.8s allow-discrete; }
-/* its underline belongs to the letters: each one carries a piece, which arrives with the letter
-   and crumples away with it, so there is no separate line to animate */
+/* its underline belongs to the letters: each one carries a piece. The pieces pop up together once
+   the word has unravelled, and crumple away with their letters */
 body > nav a:has(.scratch.messy)::after { content: none; }
 .scratch.messy span { position: relative; }
 .scratch.messy span::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(50% - 0.7rem); height: 1px; background: currentColor; opacity: 0; }
-.scratch.messy span.straight::after { opacity: 1; }
+.scratch.messy.done span.straight::after { opacity: 1; }   /* all at once, when the word is whole */
 .scratch.tangling span:not(.straight)::after { transition: opacity 0.8s ease-in; }
 @media (hover: none) { .scratch.messy span::after { content: none; } }  /* phones: no hover, no hover line */
 @media (prefers-reduced-motion: reduce) { .scratch.tangling span:not(.straight), .scratch.tangling span:not(.straight)::after { transition: none; } }
 
 /* homepage banner: shorter, with her still in the middle */
-.hero { aspect-ratio: 13 / 4; object-position: 50% 49.5%; }
-@media (max-width: 600px) { .hero { aspect-ratio: 5 / 2; object-position: 50% 47%; } }
+.hero { aspect-ratio: 3.88; object-position: 50% 48%; }   /* a slim strip: cut just below her feet */
+@media (max-width: 600px) { .hero { aspect-ratio: 3 / 1; object-position: 50% 38.5%; } }
 
 /* sub-tabs: highlighted, light on hover and darker when selected; no underline */
 main nav:not([aria-label="Back"]) a::after { content: none; }
@@ -928,10 +915,7 @@ main .posts a { padding-block: 0.6rem; }
 /* main tabs in the text color, the name a little bigger, bold and orange */
 body > nav a { color: var(--text); }
 body > nav a::after { background: var(--text); }
-body > nav .site-name { color: var(--warm); font-size: 1.6rem; font-weight: 800; }
 
-/* tabs across the top (phones): the name fits on one line */
-@media (max-width: 600px) { body > nav .site-name br { display: none; } }
 
 /* a slightly narrower page (same margin both sides), with more room beside the tabs */
 @media (min-width: 601px) {
@@ -976,3 +960,26 @@ main .roles a:is(:hover, :focus-visible) { display: inline; padding: 0; backgrou
 
 /* brand names in the text color too; the arrow beside each is enough to show it links out */
 main h3 { color: var(--text); }
+
+/* her name, in a handwritten signature face (one weight, so no faux bold): one line,
+   centred at the top of the page, above the tabs and content. It scrolls away with the page. */
+@font-face { font-family: "Thesignature"; src: url("fonts/Thesignature.ttf") format("truetype"); font-display: swap; }
+.site-name {
+  grid-area: name; justify-self: center; margin-bottom: 1rem;
+  font-family: "Thesignature", cursive; font-weight: 400; font-size: 4rem; line-height: 0.9;
+  white-space: nowrap; color: var(--warm); text-decoration: none;
+}
+@media (min-width: 601px) {
+  body { grid-template: "name name" auto "nav main" 1fr "nav footer" auto / var(--side) minmax(0, 1fr); }
+  .doomscroll { grid-template: "name name" auto "nav main" minmax(0, 1fr) / var(--side) minmax(0, 1fr); }
+  .doomscroll > nav { padding-top: 0; }
+  .doomscroll main { --clip: min((100dvh - 7rem) * 9 / 16, 100vw - var(--side) - 8rem, 42rem); }
+}
+@media (max-width: 600px) {
+  body { grid-template: "name" auto "nav" auto "main" 1fr "footer" auto / minmax(0, 1fr); }
+  .doomscroll { grid-template: "name" auto "nav" auto "main" 1fr / minmax(0, 1fr); }
+  .site-name { font-size: 3.5rem; margin-bottom: 0.75rem; }
+}
+
+/* the banner fades into the page at both sides */
+.hero { -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }

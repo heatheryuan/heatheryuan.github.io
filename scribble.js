@@ -38,7 +38,7 @@
     </filter></svg>`);
   const letters = [...word.children];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const EACH = still.matches ? 0 : 45;   // ms from one letter snapping to the next
+  const EACH = still.matches ? 0 : 75;   // ms from one letter snapping to the next
   let timers = [];
   let open = false;
   // unravels left to right, one letter at a time; tangles back up all together
@@ -47,8 +47,12 @@
     open = straight;
     timers.forEach(clearTimeout);
     word.classList.toggle('tangling', !straight);
-    timers = letters.map((letter, i) => setTimeout(() => letter.classList.toggle('straight', straight),
-      straight ? i * EACH : 0));   // tangling up: every letter at once
+    if (straight) word.classList.remove('done');
+    timers = letters.map((letter, i) => setTimeout(() => {
+      letter.classList.toggle('straight', straight);
+      // the underline waits until the last letter has landed
+      if (straight && i === letters.length - 1) word.classList.add('done');
+    }, straight ? i * EACH : 0));   // tangling up: every letter at once
   };
   word.classList.add('messy');
 
@@ -58,6 +62,7 @@
   if (back) {
     open = true;
     letters.forEach(letter => letter.classList.add('straight'));
+    word.classList.add('done');
   }
   const tangle = then => requestAnimationFrame(() => requestAnimationFrame(() => { then(); }));
 
