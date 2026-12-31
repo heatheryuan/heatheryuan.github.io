@@ -48,7 +48,7 @@
     // sections below the screen all share the last turn
     const content = sections().map(parts => ({ parts, top: Math.min(Math.round(parts[0].getBoundingClientRect().top), innerHeight) }));
     const turns = [...new Set(content.map(c => c.top))].sort((a, b) => a - b);
-    for (const { parts, top } of content) all.push(...parts.map(el => fadeIn(el, start + turns.indexOf(top) * 180)));
+    for (const { parts, top } of content) all.push(...parts.map(el => fadeIn(el, start + turns.indexOf(top) * 150)));
     return Promise.all(all);
   };
 
@@ -87,10 +87,10 @@
         const parts = copy.matches('nav') ? [...copy.children] : [copy];
         return { el, copy, done: Promise.all(parts.map((part, i) => fadeIn(part, i * 70))) };
       });
-      await wait(250);
+      await wait(200);
       originals.forEach(el => el.style.visibility = 'hidden');
       show(theme);
-      const content = arrive(170);    // as the last tab starts, so the two overlap
+      const content = arrive(0);
       wash.remove();   // same colour as the page now, so this doesn't show
       await Promise.all(arriving.map(async ({ el, copy, done }) => {
         await done;
