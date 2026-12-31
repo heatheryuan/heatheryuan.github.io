@@ -14,18 +14,33 @@ document.querySelectorAll('.gallery-heading + .gallery').forEach(gallery => {
   update();
 });
 
-// Homepage carousel: drifts to one end, rests, then drifts back. Trackpads and
-// fingers scroll it natively (no lag); the drift waits until a moment after you stop,
-// then carries on the way you were going. A mouse can also drag it.
+// Homepage carousel: drifts round and round without an end. Trackpads and fingers
+// scroll it natively (no lag); the drift waits until a moment after you stop, then
+// carries on the way you were going. A mouse can also drag it.
+// The loop: a copy of the photos sits before and after the real ones, and whenever
+// you stray into a copy it jumps one set's width, which looks identical.
 const CRUISE = 30;    // pixels per second
-const REST = 1500;    // milliseconds to wait at each end
-const START = 500;    // and before it first sets off
+const START = 500;    // milliseconds before it first sets off
 const IDLE = 900;     // how long it stays put after you stop scrolling or dragging it
 document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let position = gallery.scrollLeft;
-  let placed = position;   // where the script last left it
+  const photos = [...gallery.children];
+  const copy = photo => {   // for looks and clicks only: hidden from screen readers and the tab key
+    const twin = photo.cloneNode(true);
+    twin.setAttribute('aria-hidden', 'true');
+    twin.tabIndex = -1;
+    twin.querySelectorAll('img').forEach(img => { img.alt = ''; img.loading = 'eager'; });
+    return twin;
+  };
+  gallery.prepend(...photos.map(copy));
+  gallery.append(...photos.map(copy));
+  const lap = () => photos[0].offsetLeft - gallery.children[0].offsetLeft;   // width of one set
+  // the same view, inside the middle set
+  const wrap = x => { const w = lap(); return w ? ((x - w / 2) % w + w) % w + w / 2 : x; };
+
+  let position = 0;
+  let placed = 0;          // where the script last left it
   let direction = 1;
   let waitUntil = Infinity;   // holds still until it has been seen
   new IntersectionObserver((entries, seen) => {
@@ -39,19 +54,18 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
   let moved = 0;
   let last;
 
-  const limit = () => gallery.scrollWidth - gallery.clientWidth;
   const move = x => {
-    position = Math.max(0, Math.min(limit(), x));
+    position = wrap(x);
     gallery.scrollLeft = position;
     placed = gallery.scrollLeft;
   };
-  // after a move by hand: head that way, turning round at once if it's at an end
+  // after a move by hand: head that way
   const follow = dx => {
     if (dx) direction = Math.sign(dx);
-    if (position >= limit() - 1) direction = -1;
-    else if (position <= 1) direction = 1;
     waitUntil = 0;
   };
+  move(lap());             // start on the first real photo
+  addEventListener('load', () => { if (userAt === -Infinity) move(lap()); });
 
   gallery.addEventListener('wheel', e => {
     // the faint tail of a trackpad flick doesn't count: the drift takes over there
@@ -65,6 +79,7 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
     position = placed = x;
     userAt = performance.now();
     follow(dx);
+    if (Math.abs(wrap(x) - x) > 1) move(x);   // wandered into a copy
   }, { passive: true });
 
   gallery.addEventListener('pointerdown', e => {
@@ -95,13 +110,8 @@ document.querySelectorAll('.gallery[data-drift]').forEach(gallery => {
     last = now;
     const keyboard = gallery.matches(':focus-visible') || gallery.querySelector(':focus-visible');
     const held = touching || pointer || now - userAt < IDLE;
-    if (limit() > 1 && !keyboard && !held && now >= waitUntil) {
-      move(position + direction * CRUISE * elapsed);
-      if ((position >= limit() - 0.5 && direction > 0) || (position <= 0 && direction < 0)) {
-        direction = -direction;
-        waitUntil = now + REST;
-      }
-    }
+    // while the mouse or a finger holds it, or just after, it stays put
+    if (!keyboard && !held && now >= waitUntil) move(position + direction * CRUISE * elapsed);
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

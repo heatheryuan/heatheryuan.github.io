@@ -922,12 +922,6 @@ body > nav a::after { background: var(--text); }
   body, .doomscroll { padding-inline: clamp(1.5rem, 6vw, 7rem); column-gap: clamp(1rem, 2.5vw, 2.5rem); }
 }
 
-/* modeling: portfolio and brand strips line up with the text, not the banner width */
-@media (min-width: 1000px) {
-  main > .photos, main > .gallery:not(.home-gallery) { margin-inline: clamp(1.5rem, 5vw, 5rem); }
-  main > .gallery.gallery:not(.home-gallery) { width: auto; }
-}
-
 /* subtitles and sub-tabs in the text color, so only page titles are orange */
 main :is(h2, h4:not(.intro)) { color: var(--text); }
 main nav:not([aria-label="Back"]) a { color: var(--text); }
@@ -983,3 +977,26 @@ main h3 { color: var(--text); }
 
 /* the banner fades into the page at both sides */
 .hero { -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+
+/* page titles in the text color; the homepage greeting stays orange */
+body:not(:has(.hero)) main h1 { color: var(--text); }
+
+/* list stars and step numbers in the text color */
+li::before { color: var(--text); }
+ol li::before { color: var(--text); }
+
+/* footnotes: a small number beside the word, the note at the bottom of the recipe */
+sup { line-height: 0; font-size: 0.7em; }
+main a.fn, main a.fn:is(:hover, :focus-visible) { display: inline; padding: 0 0.25rem; background: none; color: var(--text); text-decoration: none; transform: none; }
+main a.fn:is(:hover, :focus-visible) { text-decoration: underline; }
+ol.footnotes { margin-top: 2rem; margin-bottom: 1rem; padding: 0.75rem 0 0 1.25rem; border-top: 1px solid var(--border); list-style: decimal; font-size: 0.8125rem; }
+ol.footnotes li { padding-left: 0; scroll-margin-top: 6rem; }
+ol.footnotes li::before { content: none; }
+sup a { scroll-margin-top: 6rem; }   /* jumps land below the name bar */
+
+/* modeling photos stop where the banner's faded sides begin */
+@media (min-width: 601px) {
+  main > .photos, main > .gallery.gallery:not(.home-gallery) { width: auto; margin-inline: 3%; }
+}
+
+footer .copyright { margin: 0 0 0 auto; align-self: center; color: #6B6E86; font-size: 0.75rem; }
