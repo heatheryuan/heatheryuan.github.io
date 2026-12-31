@@ -1007,3 +1007,31 @@ footer .copyright { margin: 0 0 0 auto; align-self: center; color: #6B6E86; font
 
 /* when the tabs are across the top (phones), the banner runs edge to edge and fades at top and bottom */
 @media (max-width: 600px) { .hero { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); aspect-ratio: 3 / 1; object-position: 50% 43%; } }   /* feet just clear of the bottom fade */
+
+/* dark mode (theme.js): the same colours, on a muted navy, with softer colours */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1C202B;      /* a muted, greyed navy */
+  --text: #E6E4DF;
+  --accent: #A8B6CF;          /* a dusty, greyed blue */
+  --highlight: #2C3342;
+  --highlight-dark: #3B4457;
+  --warm: #DE9673;            /* a muted terracotta orange */
+  --panel: #252A37;
+  --border: #363D4D;
+}
+:root[data-theme="dark"] :is(main p.updated, footer .copyright) { color: #9A9EAB; }
+:root[data-theme="dark"] .grid-popup::backdrop { background: rgb(28 32 43 / 0.4); }
+
+/* the sun / moon button, top right */
+.theme { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 15; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--text); opacity: 0.9; cursor: pointer; }
+.theme:is(:hover, :focus-visible) { opacity: 1; }
+.theme svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.600; stroke-linecap: round; stroke-linejoin: round; }
+.theme .sun, :root[data-theme="dark"] .theme .moon { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+@media (max-width: 359px) { .site-name { font-size: 3rem; } }   /* leave the corner free for the button */
+@media (max-width: 600px) { .theme { top: 0.5rem; right: 0.25rem; } }   /* beside the name, not on it */
+/* switching modes (theme.js): a soft, lumpy blot of the new background covers the page, then fades to show it */
+.wash { position: fixed; inset: 0; z-index: 100; pointer-events: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' d='M174.3 100.0L174.0 105.2L171.8 110.1L168.5 114.6L166.5 119.1L166.5 124.2L167.5 130.0L167.2 135.7L165.1 140.7L161.8 144.9L158.2 148.9L154.1 152.3L148.7 154.1L142.2 154.0L136.0 153.3L131.0 153.7L127.2 155.9L123.5 158.3L119.3 159.4L114.8 159.5L110.6 159.9L106.4 161.4L102.2 163.1L97.8 164.0L93.2 164.5L88.4 165.9L82.7 169.3L76.3 173.0L69.8 174.8L64.2 173.5L59.5 170.1L55.3 166.2L51.5 162.1L48.6 157.1L47.0 151.2L46.0 145.3L44.0 140.7L40.6 137.1L37.1 133.4L35.4 128.8L35.5 123.5L35.9 118.4L35.4 113.7L34.4 109.2L33.9 104.6L34.3 100.0L34.4 95.4L33.1 90.6L31.6 85.5L31.9 80.5L35.0 76.3L39.6 73.1L43.6 70.0L46.3 66.5L48.5 62.6L51.0 58.9L53.4 55.0L55.0 50.1L56.0 43.7L57.7 37.2L61.0 32.5L65.9 30.0L71.1 28.5L76.1 26.3L81.0 23.7L86.2 22.0L91.8 22.1L97.3 23.2L102.6 24.1L107.9 25.2L112.7 28.1L116.6 33.4L119.5 39.9L122.2 45.0L125.5 47.6L129.5 48.9L133.6 50.1L137.7 51.8L142.3 53.1L147.7 53.9L153.2 55.4L157.2 58.4L159.3 62.9L160.8 67.7L163.3 71.8L167.0 75.6L170.5 79.8L172.4 84.6L173.0 89.7L173.6 94.9Z'/%3E%3C/svg%3E") no-repeat 0 0 / 0 0; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3Cpath filter='url%28%23b%29' d='M174.3 100.0L174.0 105.2L171.8 110.1L168.5 114.6L166.5 119.1L166.5 124.2L167.5 130.0L167.2 135.7L165.1 140.7L161.8 144.9L158.2 148.9L154.1 152.3L148.7 154.1L142.2 154.0L136.0 153.3L131.0 153.7L127.2 155.9L123.5 158.3L119.3 159.4L114.8 159.5L110.6 159.9L106.4 161.4L102.2 163.1L97.8 164.0L93.2 164.5L88.4 165.9L82.7 169.3L76.3 173.0L69.8 174.8L64.2 173.5L59.5 170.1L55.3 166.2L51.5 162.1L48.6 157.1L47.0 151.2L46.0 145.3L44.0 140.7L40.6 137.1L37.1 133.4L35.4 128.8L35.5 123.5L35.9 118.4L35.4 113.7L34.4 109.2L33.9 104.6L34.3 100.0L34.4 95.4L33.1 90.6L31.6 85.5L31.9 80.5L35.0 76.3L39.6 73.1L43.6 70.0L46.3 66.5L48.5 62.6L51.0 58.9L53.4 55.0L55.0 50.1L56.0 43.7L57.7 37.2L61.0 32.5L65.9 30.0L71.1 28.5L76.1 26.3L81.0 23.7L86.2 22.0L91.8 22.1L97.3 23.2L102.6 24.1L107.9 25.2L112.7 28.1L116.6 33.4L119.5 39.9L122.2 45.0L125.5 47.6L129.5 48.9L133.6 50.1L137.7 51.8L142.3 53.1L147.7 53.9L153.2 55.4L157.2 58.4L159.3 62.9L160.8 67.7L163.3 71.8L167.0 75.6L170.5 79.8L172.4 84.6L173.0 89.7L173.6 94.9Z'/%3E%3C/svg%3E") no-repeat 0 0 / 0 0; }
+.wash.dark { background: #1C202B; }    /* keep in step with --background */
+.wash.light { background: #FEFDFA; }
